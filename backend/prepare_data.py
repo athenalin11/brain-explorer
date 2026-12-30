@@ -19,6 +19,8 @@ import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 
+from term_filters import is_noise
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -63,11 +65,7 @@ def main():
     r, c = np.nonzero(present)
     mat = sp.csr_matrix((np.ones(len(r), dtype=bool), (rows_idx[r], c)),
                         shape=(len(studies), len(term_cols)))
-    # drop terms that appear in no study, and tokens that are not real concepts:
-    # bare numbers ("001", "2014", ...) and sample-size phrases ("12 healthy")
-    def is_noise(name):
-        return all(t.isdigit() for t in name.split()) or re.fullmatch(r"\d+ healthy", name) is not None
-
+    # drop terms that appear in no study, and entries that are not meaningful keywords (see term_filters.py)
     keep = (np.asarray(mat.sum(axis=0)).ravel() > 0) & np.array([not is_noise(n) for n in names])
     mat = mat[:, np.nonzero(keep)[0]]
     names = [n for n, k in zip(names, keep) if k]

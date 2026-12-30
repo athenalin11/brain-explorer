@@ -539,7 +539,7 @@ const coord2idx = (c_mm, n, axis) => {
           </label>
         </div>
         <div className='nii-param-hint'>
-          點擊圖片或手動輸入座標來移動綠色十字標記。座標以 MNI 空間的 mm 為單位。
+          Click a slice or type coordinates to move the green crosshair. Coordinates are in MNI space (mm).
         </div>
 
         {/* Related Terms - Auto Display */}
@@ -668,7 +668,8 @@ const coord2idx = (c_mm, n, axis) => {
           <input type='number' step='0.5' value={fwhm} onChange={e=>setFwhm(Number(e.target.value)||0)} />
         </label>
         <div className='nii-param-hint'>
-          高斯平滑參數，控制激活圖的平滑程度（單位：mm）。數值越大越平滑。
+          Width of the Gaussian blur (FWHM, in mm) applied to every reported peak when the map is built.
+          Larger values give smoother, broader blobs; smaller values keep peaks sharper but noisier. 8–12 mm is typical.
         </div>
       </div>
 
@@ -702,7 +703,7 @@ const coord2idx = (c_mm, n, axis) => {
           <span style={{ marginLeft: '12px', color: 'var(--cyan-bright)', fontWeight: '600' }}>{overlayAlpha.toFixed(2)}</span>
         </label>
         <div className='nii-param-hint'>
-          覆蓋層透明度 (0=完全透明，1=完全不透明)。控制紅色激活圖在灰階大腦圖上的顯示強度。
+          Overlay opacity (0 = transparent, 1 = opaque). Controls how strongly the red activation map shows over the grayscale brain.
         </div>
       </div>
 

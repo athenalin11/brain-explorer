@@ -11,7 +11,7 @@ license: mit
 
 # Brain Explorer API
 
-Backend for **Brain Explorer**. A small Flask API over the [Neurosynth](https://neurosynth.org) dataset (14,371 studies, 507,891 peak coordinates, 3,170 terms).
+Backend for **Brain Explorer**. A small Flask API over the [Neurosynth](https://neurosynth.org) dataset (14,371 studies, 507,891 peak coordinates, 1,189 terms).
 All data is loaded in memory from `data/` (~6 MB), so **no database is required**. That makes it cheap to host on free tiers.
 
 ## Endpoints

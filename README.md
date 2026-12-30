@@ -5,7 +5,7 @@ meta-analytic brain maps in a 3-plane viewer, and "what is this location about?"
 
 Live site: https://athenalin11.github.io/brain-explorer/
 
-Data: [Neurosynth](https://neurosynth.org) (Yarkoni et al., 2011): 14,371 studies, 507,891 peak coordinates, 3,170 terms.
+Data: [Neurosynth](https://neurosynth.org) (Yarkoni et al., 2011): 14,371 studies, 507,891 peak coordinates, 1,189 terms.
 
 ## How it works (static by default)
 
