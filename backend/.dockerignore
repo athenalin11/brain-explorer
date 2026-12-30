@@ -1,0 +1,6 @@
+.git
+legacy_postgres
+__pycache__
+*.pyc
+.venv
+prepare_data.py
